@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityrecordsstatisticsdesk.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4312")
+  (:iri-base "https://itonami.cloud/ns/community-records-statistics-desk#")
+
+  (class :community-records-statistics-desk/ReconciliationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:community-records-statistics-desk/DomainGovernedArtifact])
+    (:primary-key :community-records-statistics-desk/batchId)
+    (:required [:community-records-statistics-desk/batchId :community-records-statistics-desk/headerTotal :community-records-statistics-desk/lineItemCount :community-records-statistics-desk/status :community-records-statistics-desk/sessionId])
+    (:invariant "A batch's line items must sum EXACTLY to its registered header total; the line-item sum is ground truth.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :community-records-statistics-desk/LedgerLineItem
+    (:extends [:kotoba/Resource])
+    (:implements [:community-records-statistics-desk/DomainGovernedArtifact])
+    (:primary-key :community-records-statistics-desk/lineItemId)
+    (:required [:community-records-statistics-desk/lineItemId :community-records-statistics-desk/amount :community-records-statistics-desk/categoryCode :community-records-statistics-desk/isVerified :community-records-statistics-desk/recordedAt :community-records-statistics-desk/batchId])
+    (:invariant "A batch with zero line items cannot be reconciled and must be rejected.")
+    (:meaning "Structural constraint"))
+
+  (class :community-records-statistics-desk/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-records-statistics-desk/DomainGovernedArtifact])
+    (:primary-key :community-records-statistics-desk/decisionId)
+    (:required [:community-records-statistics-desk/decisionId :community-records-statistics-desk/outcome :community-records-statistics-desk/rationale :community-records-statistics-desk/requiresApproval :community-records-statistics-desk/decidedAt :community-records-statistics-desk/batchId :community-records-statistics-desk/probeId])
+    (:invariant "Any decision with requiresApproval=true must pause the session for human-approval interrupt before commit.")
+    (:meaning "Human-in-the-loop control"))
+
+  (class :community-records-statistics-desk/ClerkActorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:community-records-statistics-desk/DomainGovernedArtifact])
+    (:primary-key :community-records-statistics-desk/sessionId)
+    (:required [:community-records-statistics-desk/sessionId :community-records-statistics-desk/currentPhase :community-records-statistics-desk/isInterrupted :community-records-statistics-desk/startedAt :community-records-statistics-desk/completedAt])
+    (:invariant "Once isImmutable=true on an AuditLedgerEntry, no further mutations are permitted.")
+    (:meaning "Traceability guarantee"))
+
+  (class :community-records-statistics-desk/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-records-statistics-desk/DomainGovernedArtifact])
+    (:primary-key :community-records-statistics-desk/entryId)
+    (:required [:community-records-statistics-desk/entryId :community-records-statistics-desk/actionType :community-records-statistics-desk/actorId :community-records-statistics-desk/isImmutable :community-records-statistics-desk/loggedAt :community-records-statistics-desk/decisionId])
+    (:invariant "A PhysicalAiProbe with isCalibrated=false must not contribute evidence to a GovernanceDecision.")
+    (:meaning "Measurement integrity"))
+
+  (class :community-records-statistics-desk/PhysicalAiProbe
+    (:extends [:kotoba/Resource])
+    (:implements [:community-records-statistics-desk/DomainGovernedArtifact])
+    (:primary-key :community-records-statistics-desk/probeId)
+    (:required [:community-records-statistics-desk/probeId :community-records-statistics-desk/measurementValue :community-records-statistics-desk/isCalibrated :community-records-statistics-desk/evidenceHash :community-records-statistics-desk/measuredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A measurement probe from the physics.edn process-physics solver for evidence collection."))
+
+  (relation :community-records-statistics-desk/batchContainsLineItems
+    (:from :community-records-statistics-desk/ReconciliationBatch)
+    (:to :community-records-statistics-desk/LedgerLineItem)
+    (:foreign-key :community-records-statistics-desk/batchId))
+
+  (relation :community-records-statistics-desk/batchTriggersDecision
+    (:from :community-records-statistics-desk/ReconciliationBatch)
+    (:to :community-records-statistics-desk/GovernanceDecision)
+    (:foreign-key :community-records-statistics-desk/batchId))
+
+  (relation :community-records-statistics-desk/sessionProcessesBatch
+    (:from :community-records-statistics-desk/ClerkActorSession)
+    (:to :community-records-statistics-desk/ReconciliationBatch)
+    (:foreign-key :community-records-statistics-desk/sessionId))
+
+  (relation :community-records-statistics-desk/decisionLoggedAsEntry
+    (:from :community-records-statistics-desk/GovernanceDecision)
+    (:to :community-records-statistics-desk/AuditLedgerEntry)
+    (:foreign-key :community-records-statistics-desk/decisionId))
+
+  (relation :community-records-statistics-desk/probeSupportsDecision
+    (:from :community-records-statistics-desk/PhysicalAiProbe)
+    (:to :community-records-statistics-desk/GovernanceDecision)
+    (:foreign-key :community-records-statistics-desk/probeId))
+
+  (action :community-records-statistics-desk/reconcile-batch
+    (:target :community-records-statistics-desk/ReconciliationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify that all line items sum exactly to the header total; set status to reconciled or held."))
+
+  (action :community-records-statistics-desk/commit-decision
+    (:target :community-records-statistics-desk/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a committed governance decision and log the outcome to the audit ledger."))
+
+  (action :community-records-statistics-desk/hold-batch
+    (:target :community-records-statistics-desk/ReconciliationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a batch on hold pending human-approval interrupt resolution."))
+
+  (action :community-records-statistics-desk/log-audit-entry
+    (:target :community-records-statistics-desk/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry to the ledger for traceability."))
+
+  (action :community-records-statistics-desk/calibrate-probe
+    (:target :community-records-statistics-desk/PhysicalAiProbe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run calibration on a physical AI probe and mark it as calibrated."))
+
+)
