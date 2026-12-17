@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReconciliationBatch } from './ReconciliationBatch.js';
+import type { Isco4312ConceptNode } from './Isco4312ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,50 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LedgerLineItem {
+export namespace Isco4312CrosswalkEdge {
   export type PropertyKeys =
-    | 'amount'
-    | 'batchId'
-    | 'categoryCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'lineItemId'
-    | 'recordedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ReconciliationBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4312ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CategoryCode'
-     */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace LedgerLineItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineItemId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lineItemId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace LedgerLineItem {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LedgerLineItem, LedgerLineItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4312CrosswalkEdge, Isco4312CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LedgerLineItem.Props = keyof LedgerLineItem.Props,
-  > = $Osdk.Instance<LedgerLineItem, OPTIONS, K>;
+    K extends keyof Isco4312CrosswalkEdge.Props = keyof Isco4312CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4312CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LedgerLineItem.Props = keyof LedgerLineItem.Props,
+    K extends keyof Isco4312CrosswalkEdge.Props = keyof Isco4312CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LedgerLineItem extends $ObjectTypeDefinition {
+export interface Isco4312CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LedgerLineItem';
-  primaryKeyApiName: 'lineItemId';
+  apiName: 'Isco4312CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LedgerLineItem.ObjectSet;
-    props: LedgerLineItem.Props;
-    linksType: LedgerLineItem.Links;
-    strictProps: LedgerLineItem.StrictProps;
-    requiredProps: 'lineItemId';
-    apiName: 'LedgerLineItem';
-    description: 'A single financial or statistical entry within a reconciliation batch.';
-    displayName: 'Ledger Line Item';
+    objectSet: Isco4312CrosswalkEdge.ObjectSet;
+    props: Isco4312CrosswalkEdge.Props;
+    linksType: Isco4312CrosswalkEdge.Links;
+    strictProps: Isco4312CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4312CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4312 concepts to external registries.';
+    displayName: 'ISCO-4312 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,42 +160,42 @@ export interface LedgerLineItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ReconciliationBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco4312ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineItemId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'ConceptNodeId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CategoryCode'
-       */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface LedgerLineItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineItemId'
+       *   display name: 'OntologyVerificationState'
        */
-      lineItemId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface LedgerLineItem extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LedgerLineItem';
+    rid: 'ri.Isco4312CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'lineItemId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LedgerLineItem = {
+export const Isco4312CrosswalkEdge = {
   type: 'object',
-  apiName: 'LedgerLineItem',
+  apiName: 'Isco4312CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineItemId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LedgerLineItem',
+    rid: 'ri.Isco4312CrosswalkEdge',
   },
-} satisfies LedgerLineItem & { internalDoNotUseMetadata: { rid: string } } as LedgerLineItem;
+} satisfies Isco4312CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4312CrosswalkEdge;

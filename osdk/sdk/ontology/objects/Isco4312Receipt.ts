@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LedgerLineItem } from './LedgerLineItem.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { ClerkActorSession } from './ClerkActorSession.js';
+import type { Isco4312SchemeEntry } from './Isco4312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReconciliationBatch {
+export namespace Isco4312Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headerTotal'
-    | 'lineItemCount'
-    | 'sessionId'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly activeSession: $SingleLinkAccessor<ClerkActorSession>;
-    readonly decisions: GovernanceDecision.ObjectSet;
-    readonly lineItems: LedgerLineItem.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,27 +70,39 @@ export namespace ReconciliationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'HeaderTotal'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly headerTotal: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineItemCount'
+     *   display name: 'ReceiptId'
      */
-    readonly lineItemCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,38 +115,44 @@ export namespace ReconciliationBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReconciliationBatch, ReconciliationBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4312Receipt, Isco4312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReconciliationBatch.Props = keyof ReconciliationBatch.Props,
-  > = $Osdk.Instance<ReconciliationBatch, OPTIONS, K>;
+    K extends keyof Isco4312Receipt.Props = keyof Isco4312Receipt.Props,
+  > = $Osdk.Instance<Isco4312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReconciliationBatch.Props = keyof ReconciliationBatch.Props,
+    K extends keyof Isco4312Receipt.Props = keyof Isco4312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReconciliationBatch extends $ObjectTypeDefinition {
+export interface Isco4312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReconciliationBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isco4312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReconciliationBatch.ObjectSet;
-    props: ReconciliationBatch.Props;
-    linksType: ReconciliationBatch.Links;
-    strictProps: ReconciliationBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'ReconciliationBatch';
-    description: 'A batch of line items that must sum exactly to its registered header total.';
-    displayName: 'Reconciliation Batch';
+    objectSet: Isco4312Receipt.ObjectSet;
+    props: Isco4312Receipt.Props;
+    linksType: Isco4312Receipt.Links;
+    strictProps: Isco4312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4312.';
+    displayName: 'ISCO-4312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,26 +160,24 @@ export interface ReconciliationBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      activeSession: $ObjectMetadata.Link<ClerkActorSession, false>;
-      decisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      lineItems: $ObjectMetadata.Link<LedgerLineItem, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,27 +205,39 @@ export interface ReconciliationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeaderTotal'
+       *   display name: 'OntologyVerificationState'
        */
-      headerTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineItemCount'
+       *   display name: 'ReceiptId'
        */
-      lineItemCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,22 +250,28 @@ export interface ReconciliationBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReconciliationBatch';
+    rid: 'ri.Isco4312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReconciliationBatch = {
+export const Isco4312Receipt = {
   type: 'object',
-  apiName: 'ReconciliationBatch',
+  apiName: 'Isco4312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReconciliationBatch',
+    rid: 'ri.Isco4312Receipt',
   },
-} satisfies ReconciliationBatch & { internalDoNotUseMetadata: { rid: string } } as ReconciliationBatch;
+} satisfies Isco4312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4312Receipt;

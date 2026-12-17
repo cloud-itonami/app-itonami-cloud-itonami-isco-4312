@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4312" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-431-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityrecordsstatisticsdesk" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4312" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4312" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Records & Statistics Desk" as const;
-export const ONTOLOGY_SUMMARY = "ISCO-08 4312 ontology for statistical, finance and insurance clerks — batch reconciliation, ledger governance, and cognitive-actor workflow." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-records-statistics-desk-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4312 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4312: cloud-itonami-isco-4312" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4312ToRepositoryAnchor",
+    "fromObject": "Isco4312SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4312ToCanonicalParent",
+    "fromObject": "Isco4312SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4312-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ReconciliationBatch": "batchId",
-  "LedgerLineItem": "lineItemId",
-  "GovernanceDecision": "decisionId",
-  "ClerkActorSession": "sessionId",
-  "AuditLedgerEntry": "entryId",
-  "PhysicalAiProbe": "probeId"
+  "Isco4312SchemeEntry": "schemeEntryId",
+  "Isco4312ConceptNode": "conceptNodeId",
+  "Isco4312CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4312Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "reconcile-batch": {
-    "objectType": "ReconciliationBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4312SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "commit-decision": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
+  "register-concept-node": {
+    "objectType": "Isco4312ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "hold-batch": {
-    "objectType": "ReconciliationBatch",
-    "primaryKey": "batchId"
-  },
-  "log-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "calibrate-probe": {
-    "objectType": "PhysicalAiProbe",
-    "primaryKey": "probeId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4312CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
